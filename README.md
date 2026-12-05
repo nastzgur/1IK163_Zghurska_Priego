@@ -9,7 +9,7 @@ Website about cats inspired in Pinterest. You can find good photos, information 
 ## Structure
 
 ```text
-project/
+web-html/
 │
 ├── about.html
 ├── home_page.html
@@ -26,3 +26,5 @@ project/
 └── us/
     ├── clara.jpg
     └── anastasia.jpg
+
+
