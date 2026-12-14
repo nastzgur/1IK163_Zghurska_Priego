@@ -1,0 +1,195 @@
+/* GENERAL PAGE */
+.breeds-page {
+    width: 100%;
+    padding: 60px 10%;
+}
+
+
+/* INTRODUCTION */
+.breeds-intro {
+    max-width: 750px;
+    margin: 0 auto 70px;
+    text-align: center;
+}
+
+.section-label {
+    color: #68c86a;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.breeds-intro h1 {
+    font-size: 3rem;
+    margin-bottom: 25px;
+}
+
+.breeds-intro p:not(.section-label) {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+
+/* BREED ITEMS */
+.breeds-list {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.breed-item {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 90px;
+}
+
+/* Alternate image and text positions */
+.breed-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+
+/* BREED IMAGES */
+.breed-image {
+    flex: 1;
+    min-width: 0;
+}
+
+.breed-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+/* BREED INFORMATION */
+.breed-info {
+    flex: 1;
+}
+
+.breed-number {
+    color: #68c86a;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.breed-info h2 {
+    font-size: 2.2rem;
+    margin: 12px 0 20px;
+}
+
+.breed-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.breed-details {
+    border-left: 3px solid #68c86a;
+    padding-left: 18px;
+}
+
+.breed-details p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+
+/* DID YOU KNOW */
+.did-you-know {
+    background-color: #f3eadf;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 25px;
+}
+
+.did-you-know h3 {
+    color: #493A35;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.did-you-know p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+
+/* PERSONALITY QUIZ */
+.breed-quiz {
+    background-color: #f3eadf;
+    border-radius: 25px;
+    padding: 55px 30px;
+    max-width: 900px;
+    margin: 30px auto 50px;
+    text-align: center;
+}
+
+.breed-quiz h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.breed-quiz > p:not(.section-label) {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+}
+
+.quiz-button {
+    display: inline-block;
+    background-color: #493A35;
+    color: #FFF9F3;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.quiz-button:hover {
+    background-color: #68c86a;
+    color: #493A35;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .breeds-page {
+        padding: 40px 6%;
+    }
+
+    .breeds-intro h1 {
+        font-size: 2.4rem;
+    }
+
+    .breed-item,
+    .breed-item:nth-child(even) {
+        flex-direction: column;
+        gap: 25px;
+        margin-bottom: 60px;
+    }
+
+    .breed-image,
+    .breed-info {
+        width: 100%;
+    }
+
+    .breed-image img {
+        height: 300px;
+    }
+
+    .breed-info h2 {
+        font-size: 1.8rem;
+    }
+
+    .breed-quiz {
+        padding: 40px 20px;
+    }
+}
