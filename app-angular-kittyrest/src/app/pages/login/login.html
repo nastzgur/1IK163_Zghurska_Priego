@@ -1,0 +1,109 @@
+
+<main class="container-fluid login-page">
+
+    <div class="row login-page-row">
+
+        <!-- LEFT COLUMN: LOGIN FORM -->
+        <div class="col-md-6 d-flex flex-column justify-content-center align-items-center text-center login-content">
+
+            <h1 class="fw-light">Welcome to Kittyrest!</h1>
+
+            <form
+                class="w-75 login-form"
+                (submit)="$event.preventDefault(); checkPassword(passwordInput.value)"
+            >
+
+                <h2 class="fw-light mb-4 text-start">
+                    Log in to Kittyrest to save your favourites.
+                </h2>
+
+                <!-- NAME -->
+                <div class="mb-3 text-start">
+
+                    <label for="login" class="form-label">
+                        Your Name
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="login"
+                        name="login"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="mb-3 text-start">
+
+                    <label for="password" class="form-label">
+                        Your Password
+                    </label>
+
+                    <input
+                        #passwordInput
+                        type="password"
+                        class="form-control"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        aria-describedby="password-requirements password-message"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD REQUIREMENTS -->
+                <p id="password-requirements" class="password-requirements">
+
+                    Password must be at least 8 characters and include
+                    2 uppercase letters, 1 number and 1 special character.
+
+                </p>
+
+
+                <!-- PASSWORD FEEDBACK -->
+                <p
+                    id="password-message"
+                    class="password-message"
+                    [class.is-valid]="passwordValid"
+                    [class.is-invalid]="passwordMessage && !passwordValid"
+                    role="status"
+                    aria-live="polite"
+                >
+                    {{ passwordMessage }}
+                </p>
+
+
+                <!-- BUTTON -->
+                <div class="text-center">
+
+                    <button type="submit" class="btn btn-log-in">
+                        Check password
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN: CAT IMAGE -->
+        <div class="col-md-6 p-0 login-image">
+
+            <img
+                src="/cat.jfif"
+                class="cover-img"
+                alt="Cat"
+            >
+
+        </div>
+
+    </div>
+
+</main>
