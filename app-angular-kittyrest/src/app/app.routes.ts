@@ -5,6 +5,7 @@ import { Home } from './pages/home/home';
 import { About } from './pages/about/about';
 import { Login } from './pages/login/login';
 import { Breeds } from './pages/breeds/breeds';
+import { Fun } from './pages/fun/fun';
 
 export const routes: Routes = [
 
@@ -15,6 +16,8 @@ export const routes: Routes = [
   { path: 'login', component: Login},
 
   { path: 'breeds', component: Breeds },
+
+  { path: 'fun', component: Fun },
 
   { path: '', redirectTo: 'home', pathMatch: 'full'},
 

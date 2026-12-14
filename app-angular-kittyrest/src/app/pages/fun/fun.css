@@ -1,0 +1,532 @@
+/* GENERAL */
+
+.fun-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+.section-label {
+    color: #68a66b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    line-height: 1.7;
+    color: #796c65;
+}
+
+
+/* HERO */
+
+.fun-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 75px 10%;
+    background-color: #f3eadf;
+}
+
+.fun-hero-content {
+    flex: 1;
+}
+
+.fun-hero-content h1 {
+    font-size: 3.2rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.fun-hero-content > p:not(.section-label) {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 520px;
+    color: #796c65;
+}
+
+.fun-hero-image {
+    flex: 1;
+    max-width: 430px;
+}
+
+.fun-hero-image img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* BUTTONS */
+
+.fun-button {
+    display: inline-block;
+    background-color: #30451b;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.fun-button:hover {
+    background-color: #4c6a32;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.fun-button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary-button {
+    background-color: transparent;
+    color: #493A35;
+    border: 1px solid #493A35;
+}
+
+.secondary-button:hover {
+    background-color: #493A35;
+    color: white;
+}
+
+
+/* SECTION NAVIGATION */
+
+.fun-section-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 45px;
+    padding: 22px;
+    border-bottom: 1px solid #e8ded3;
+}
+
+.fun-section-nav a {
+    text-decoration: none;
+    color: #493A35;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.fun-section-nav a:hover {
+    color: #68a66b;
+}
+
+
+/* PERSONALITY QUIZ */
+
+.quiz-section,
+.memes-section,
+.community-section {
+    padding: 85px 10%;
+    scroll-margin-top: 30px;
+}
+
+.quiz-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 45px;
+    background-color: white;
+    border-radius: 22px;
+    box-shadow: 0 5px 25px rgba(73, 58, 53, 0.08);
+}
+
+.quiz-progress {
+    margin-bottom: 35px;
+    color: #796c65;
+    font-size: 0.9rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background-color: #eee8e0;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #68a66b;
+    border-radius: 10px;
+    transition: width 0.3s;
+}
+
+.quiz-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-option {
+    text-align: left;
+    padding: 16px 20px;
+    background-color: #faf6f1;
+    color: #493A35;
+    border: 1px solid #e8ded3;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.answer-option:hover {
+    border-color: #68a66b;
+}
+
+.answer-option.selected {
+    background-color: #edf5e9;
+    border: 2px solid #68a66b;
+}
+
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.quiz-back {
+    background: none;
+    border: none;
+    color: #493A35;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.quiz-back:hover {
+    color: #68a66b;
+}
+
+.quiz-result {
+    text-align: center;
+}
+
+.quiz-result img {
+    display: block;
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 25px auto;
+}
+
+.quiz-result h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.quiz-result > p:not(.section-label) {
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #796c65;
+}
+
+.result-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+
+/* MEMES */
+
+/* MEMES */
+
+.memes-section {
+    padding: 60px 10%;
+    background-color: #f8f3ed;
+}
+
+.memes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.meme-card {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.meme-card:hover {
+    transform: none;
+}
+
+.meme-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .memes-section {
+        padding: 40px 5%;
+    }
+
+    .memes-grid {
+        gap: 15px;
+    }
+}
+
+
+/* SHARE YOUR CAT */
+
+.upload-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 22px;
+    box-shadow: 0 5px 25px rgba(73, 58, 53, 0.08);
+}
+
+.upload-intro {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.upload-icon {
+    font-size: 2.5rem;
+    color: #68a66b;
+}
+
+.upload-intro h3 {
+    font-size: 1.5rem;
+    margin: 10px 0;
+}
+
+.upload-intro p {
+    color: #796c65;
+    line-height: 1.6;
+}
+
+.upload-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #e0d6cb;
+    border-radius: 10px;
+    background-color: #fffdfa;
+    color: #493A35;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #68a66b;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group small {
+    color: #796c65;
+    font-size: 0.8rem;
+}
+
+.upload-preview {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #faf6f1;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.upload-preview h4 {
+    margin-bottom: 15px;
+}
+
+.upload-preview img,
+.upload-preview video {
+    max-width: 100%;
+    max-height: 350px;
+    border-radius: 12px;
+}
+
+.upload-preview p {
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.remove-file {
+    background: none;
+    border: none;
+    color: #a34e43;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: underline;
+}
+
+.upload-message {
+    margin-top: 20px;
+    color: #4c7a42;
+    text-align: center;
+}
+
+.upload-button {
+    display: block;
+    margin: 25px auto 0;
+}
+
+.community-note {
+    max-width: 750px;
+    margin: 30px auto 0;
+    padding: 20px;
+    background-color: #f3eadf;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .fun-hero {
+        padding: 60px 6%;
+    }
+
+    .fun-hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .memes-grid {
+        gap: 18px;
+    }
+
+    .meme-card img {
+        height: 260px;
+    }
+
+    .quiz-section,
+    .memes-section,
+    .community-section {
+        padding: 70px 6%;
+    }
+}
+
+@media (max-width: 600px) {
+    .fun-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 7%;
+    }
+
+    .fun-hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .fun-hero-image {
+        width: 100%;
+    }
+
+    .fun-hero-image img {
+        height: 250px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .fun-section-nav {
+        gap: 15px 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 2rem;
+    }
+
+    .quiz-card,
+    .upload-card {
+        padding: 25px 20px;
+    }
+
+    .quiz-navigation {
+        flex-wrap: wrap;
+    }
+
+    .memes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .meme-card img {
+        height: auto;
+        max-height: 350px;
+        object-fit: contain;
+    }
+}

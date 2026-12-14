@@ -1,0 +1,256 @@
+<main class="fun-page">
+
+    <!-- HEADER SECTION -->
+    <section class="fun-hero">
+        <div class="fun-hero-content">
+            <p class="section-label">WELCOME TO THE FUN ZONE</p>
+            <h1>Because life is better with cats!</h1>
+            <p>
+                Take a personality quiz, laugh at some cat memes
+                and share your favourite moments with your furry friends.
+            </p>
+
+            <div class="hero-buttons">
+                <a routerLink="/fun" fragment="personality-quiz" class="fun-button">
+                    Take the quiz
+                </a>
+
+                <a routerLink="/fun" fragment="memes" class="fun-button secondary-button">
+                    See some memes
+                </a>
+
+                <a routerLink="/fun" fragment="community" class="fun-button secondary-button">
+                    Share your cat
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONALITY QUIZ -->
+    <section class="quiz-section" id="personality-quiz">
+
+        <div class="section-heading">
+            <p class="section-label">LET'S FIND OUT!</p>
+            <h2>Which cat breed are you?</h2>
+            <p>
+                Answer a few fun questions and discover which cat breed
+                matches your personality.
+            </p>
+        </div>
+
+        <div class="quiz-card">
+
+            @if (!quizFinished) {
+
+                <div class="quiz-progress">
+                    <span>Question {{ currentQuestion + 1 }} of {{ questions.length }}</span>
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            [style.width.%]="((currentQuestion + 1) / questions.length) * 100">
+                        </div>
+                    </div>
+                </div>
+
+                <h3>{{ questions[currentQuestion].question }}</h3>
+
+                <div class="quiz-answers">
+                    @for (answer of questions[currentQuestion].answers; track answer; let i = $index) {
+                        <button
+                            type="button"
+                            class="answer-option"
+                            [class.selected]="selectedAnswers[currentQuestion] === i"
+                            (click)="selectAnswer(i)">
+                            {{ answer }}
+                        </button>
+                    }
+                </div>
+
+                <div class="quiz-navigation">
+
+                    @if (currentQuestion > 0) {
+                        <button
+                            type="button"
+                            class="quiz-back"
+                            (click)="previousQuestion()">
+                            ← Previous
+                        </button>
+                    }
+
+                    <button
+                        type="button"
+                        class="fun-button"
+                        [disabled]="selectedAnswers[currentQuestion] === undefined"
+                        (click)="nextQuestion()">
+                        {{ currentQuestion === questions.length - 1 ? 'See my result' : 'Next question →' }}
+                    </button>
+
+                </div>
+
+            } @else {
+
+                <div class="quiz-result">
+                    <p class="section-label">YOUR CAT PERSONALITY IS...</p>
+
+                    <img [src]="quizResult.image" [alt]="quizResult.breed">
+
+                    <h3>{{ quizResult.breed }}!</h3>
+
+                    <p>{{ quizResult.description }}</p>
+
+                    <div class="result-buttons">
+                        <a routerLink="/breeds" class="fun-button">
+                            Discover the breeds
+                        </a>
+
+                        <button
+                            type="button"
+                            class="quiz-back"
+                            (click)="restartQuiz()">
+                            Try again
+                        </button>
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </section>
+
+
+    <!-- CAT MEMES -->
+    <section class="memes-section" id="memes">
+
+        <div class="memes-grid">
+
+            <article class="meme-card">
+                <img src="/fun/meme-1.jpg" alt="Funny cat meme">
+            </article>
+
+            <article class="meme-card">
+                <img src="/fun/meme-2.jpg" alt="Sleepy cat meme">
+            </article>
+
+            <article class="meme-card">
+                <img src="/fun/meme-3.jpg" alt="Dramatic cat meme">
+            </article>
+
+            <article class="meme-card">
+                <img src="/fun/meme-4.jpg" alt="Funny orange cat meme">
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHARE YOUR CAT -->
+    <section class="community-section" id="community">
+
+        <div class="section-heading">
+            <p class="section-label">SHOW US YOUR FURRY FRIEND</p>
+            <h2>Share Your Cat!</h2>
+        </div>
+
+        <div class="upload-card">
+
+            <form (submit)="submitPost($event)">
+
+                <div class="upload-intro">
+                    <span class="upload-icon">♡</span>
+                    <h3>Your cat deserves the spotlight!</h3>
+                    <p>Fill in the details and choose your favourite photo or video.</p>
+                </div>
+
+                <div class="upload-fields">
+
+                    <div class="form-group">
+                        <label for="cat-name">Your cat's name</label>
+                        <input
+                            type="text"
+                            id="cat-name"
+                            name="catName"
+                            placeholder="e.g. Luna"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-title">Give your post a title</label>
+                        <input
+                            type="text"
+                            id="post-title"
+                            name="title"
+                            placeholder="e.g. My little troublemaker"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-description">Tell us more (optional)</label>
+                        <textarea
+                            id="post-description"
+                            name="description"
+                            rows="4"
+                            placeholder="Share the story behind your picture...">
+                        </textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cat-file">Choose a photo or video</label>
+                        <input
+                            type="file"
+                            id="cat-file"
+                            name="media"
+                            accept="image/*,video/mp4,video/webm"
+                            (change)="onFileSelected($event)">
+                        <small>Images and MP4/WebM videos are supported.</small>
+                    </div>
+
+                </div>
+
+                @if (selectedFileUrl) {
+                    <div class="upload-preview">
+                        <h4>Preview</h4>
+
+                        @if (selectedFileType === 'image') {
+                            <img [src]="selectedFileUrl" alt="Selected cat preview">
+                        } @else {
+                            <video [src]="selectedFileUrl" controls></video>
+                        }
+
+                        <p>{{ selectedFileName }}</p>
+
+                        <button
+                            type="button"
+                            class="remove-file"
+                            (click)="clearSelectedFile()">
+                            Remove file
+                        </button>
+                    </div>
+                }
+
+                @if (uploadMessage) {
+                    <p class="upload-message" role="status">
+                        {{ uploadMessage }}
+                    </p>
+                }
+
+                <button type="submit" class="fun-button upload-button">
+                    Share your moment ♡
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="community-note">
+            <p>
+                <strong>Coming soon!</strong>
+                Our community gallery will be here soon.
+                Stay tuned to see everyone's adorable cats!
+            </p>
+        </div>
+
+    </section>
+
+</main>
